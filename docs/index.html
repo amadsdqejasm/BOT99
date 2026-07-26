@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پۆستەکانی چەناڵ بە ڕیاکشن و ڤیو</title>
+    <style>
+        body {
+            font-family: Tahoma, sans-serif;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .post-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 500px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .post-header {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: #333;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .views-count {
+            font-size: 13px;
+            color: #888;
+            font-weight: normal;
+        }
+
+        .post-content {
+            font-size: 15px;
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .reactions-container {
+            display: flex;
+            gap: 10px;
+            border-top: 1px solid #eee;
+            padding-top: 15px;
+            flex-wrap: wrap;
+        }
+
+        .reaction-btn {
+            background: #f0f2f5;
+            border: none;
+            border-radius: 20px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .reaction-btn:hover {
+            background: #e4e6eb;
+            transform: scale(1.05);
+        }
+
+        .reaction-btn.active {
+            background: #e7f3ff;
+            color: #1877f2;
+            font-weight: bold;
+        }
+
+        .count {
+            font-size: 14px;
+            color: #65676b;
+        }
+
+        .reaction-btn.active .count {
+            color: #1877f2;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- پۆستی یەکەم -->
+    <div class="post-card">
+        <div class="post-header">
+            <span>📢 پۆستی یەکەم</span>
+            <span class="views-count">👀 1.4k ڤیو</span>
+        </div>
+        <div class="post-content">
+            سڵاو هاوڕێیان! ئەمە پۆستی یەکەمە لە چەناڵەکەم. دەتوانیت ڕیاکشن لێرە تاقی بکەیتەوە.
+        </div>
+        <div class="reactions-container">
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>👍</span> <span class="count">45</span>
+            </button>
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>❤️</span> <span class="count">120</span>
+            </button>
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>🔥</span> <span class="count">32</span>
+            </button>
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>🎉</span> <span class="count">15</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- پۆستی دووەم -->
+    <div class="post-card">
+        <div class="post-header">
+            <span>🚀 پۆستی دووەم</span>
+            <span class="views-count">👀 850 ڤیو</span>
+        </div>
+        <div class="post-content">
+            ئەمەش پۆستی دووەمە کە ژمارەی ڤیو و ڕیاکشنی سەربخۆی خۆی هەیە.
+        </div>
+        <div class="reactions-container">
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>👍</span> <span class="count">12</span>
+            </button>
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>❤️</span> <span class="count">64</span>
+            </button>
+            <button class="reaction-btn" onclick="toggleReaction(this)">
+                <span>👏</span> <span class="count">20</span>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function toggleReaction(button) {
+            const countSpan = button.querySelector('.count');
+            let currentCount = parseInt(countSpan.textContent);
+
+            if (button.classList.contains('active')) {
+                button.classList.remove('active');
+                countSpan.textContent = currentCount - 1;
+            } else {
+                button.classList.add('active');
+                countSpan.textContent = currentCount + 1;
+            }
+        }
+    </script>
+
+</body>
+</html>
